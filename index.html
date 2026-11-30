@@ -167,6 +167,7 @@ legend { padding: 0 8px; font-family: var(--px); font-size: 16px; background: va
 .case .gallery { display: flex; flex-direction: column; }
 .cover { display: block; width: 100%; flex: 1; min-height: 340px; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: var(--desk); }
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.cover[data-open="gallery-okami"] { flex: none; min-height: 0; aspect-ratio: 4 / 3; padding: 5px; }
 .cover:hover img { transform: scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
 .gal-toolbar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 2px solid var(--line); font-size: 14px; flex-shrink: 0; }
@@ -185,6 +186,8 @@ legend { padding: 0 8px; font-family: var(--px); font-size: 16px; background: va
 .grid-head span { font-size: 13px; color: var(--muted); }
 .thumbs.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .thumbs.grid .thumb { width: auto; height: auto; aspect-ratio: 4 / 3; }
+.gpage[data-gallery="okami"] .viewer, .gpage[data-gallery="okami"] .thumbs.grid .thumb { aspect-ratio: 11 / 6; }
+.gpage[data-gallery="okami"] .viewer { height: auto; }
 
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
 .tools > span:first-child { color: var(--muted); }
@@ -378,6 +381,31 @@ const PORTFOLIO = {
   programs: ['Adobe Creative Cloud', 'Figma', 'Excel', 'PowerPoint', 'Google Документы и Таблицы', 'ИИ-инструменты'],
   cases: [
     {
+      id: 'okami', file: 'okami_q75.doc', cover: { src: 'images/okami/preview.jpg', position: '22% center', alt: 'Робот-мойщик OKAMI Q75 на панорамном окне над городом' }, tools: ['Figma', 'ChatGPT'], short: 'OKAMI Q75 · Beyond the Glass',
+      title: 'OKAMI Q75 — Beyond the Glass',
+      lede: 'Креативная концепция продуктовой коммуникации для робота-мойщика окон. Тестовое задание для OKAMI.',
+      facts: [
+        ['Задача', 'Показать, как OKAMI Q75 помогает ухаживать за панорамными окнами, и объяснить его функции в серии рекламных слайдов.'],
+        ['Концепция', '«Между вами и миром — ничего лишнего». История начинается с вида из окна и возвращается к нему в финале. Между этими сценами я показываю, за счёт чего робот освобождает время: убирает вдоль рам, распыляет воду, движется по заданному маршруту и управляется со смартфона.'],
+        ['Визуальный язык', 'Архитектурный минимализм, естественный свет, холодные оттенки стекла и бордовые акценты. Общие планы интерьера чередуются с крупными планами корпуса и схемами маршрутов Z/N, Z и N.'],
+        ['Моя роль', 'Я подобрала референсы, разработала визуальное направление, ставила задачи для генерации, отбирала кадры и уточняла детали. В Figma собрала презентацию, выстроила композицию и типографику, отредактировала тексты и подготовила схемы навигации.'],
+        ['Работа с ИИ', 'ChatGPT помогал прорабатывать идею и тексты, генерировать рекламные кадры по фотографиям продукта и уточнять ракурсы, крепления и кабели. Экран приложения на слайде — приблизительная реконструкция по рекламным материалам производителя.'],
+        ['Результат', 'Собрала презентацию, в которой бытовой сценарий связывает технические возможности устройства с пользой для человека. В галерее — девять слайдов презентации и отдельный разбор арт-дирекшена.']
+      ],
+      images: [
+        { src: 'images/okami/cover.webp', thumb: 'images/okami/cover-thumb.webp', caption: 'Между вами и миром — ничего лишнего. Обложка презентации' },
+        { src: 'images/okami/lifestyle.webp', thumb: 'images/okami/lifestyle-thumb.webp', caption: 'Больше света. Меньше забот. Сценарий использования' },
+        { src: 'images/okami/engineering.webp', thumb: 'images/okami/engineering-thumb.webp', caption: 'Инженерия в каждой детали. Обзор функций' },
+        { src: 'images/okami/edges.webp', thumb: 'images/okami/edges-thumb.webp', caption: 'Чистота до самых краёв. Квадратный корпус и салфетка из микрофибры' },
+        { src: 'images/okami/spray.webp', thumb: 'images/okami/spray-thumb.webp', caption: 'Точность и автоматизация. Распыление воды' },
+        { src: 'images/okami/routes.webp', thumb: 'images/okami/routes-thumb.webp', caption: 'Продуманная траектория. Схемы маршрутов Z/N, Z и N' },
+        { src: 'images/okami/safety.webp', thumb: 'images/okami/safety-thumb.webp', caption: 'Уверенность на высоте. Страховочный трос' },
+        { src: 'images/okami/control.webp', thumb: 'images/okami/control-thumb.webp', caption: 'Чистота под вашим контролем. Управление со смартфона и реконструкция экрана приложения' },
+        { src: 'images/okami/closing.webp', thumb: 'images/okami/closing-thumb.webp', caption: 'Больше времени для себя. Финальный слайд' },
+        { src: 'images/okami/direction.webp', thumb: 'images/okami/direction-thumb.webp', caption: 'Beyond the Glass. Арт-дирекшен, мудборд, палитра и работа с ИИ' }
+      ]
+    },
+    {
       id: 'karniz', file: 'repositioning.doc', cover: { src: 'images/karniz/cover.jpg' }, tools: ['Excel', 'PowerPoint', 'Adobe CC', 'Figma', 'VK · Telegram'], short: 'Репозиционирование karniz.ru',
       title: 'Из «магазина штор» во «всё для уютного дома»',
       lede: 'Как пересобрать восприятие интернет-магазина, который аудитория знает по одной категории, и через соцсети показать ему новый масштаб.',
@@ -456,7 +484,7 @@ const coverImg = c => {
   const src = cv.src || first.src;
   if (!src) return `<div class="ph">[Обложка кейса]</div>`;
   const st = [cv.position ? `object-position:${cv.position}` : '', cv.fit ? `object-fit:${cv.fit}` : ''].filter(Boolean).join(';');
-  return `<img src="${esc(src)}" alt="${esc(first.caption || c.title)}"${st ? ` style="${st}"` : ''}>`;
+  return `<img src="${esc(src)}" alt="${esc(cv.alt || first.caption || c.title)}"${st ? ` style="${st}"` : ''}>`;
 };
 const toolsRow = c => c.tools && c.tools.length ? `<div class="tools"><span>Инструменты:</span>${c.tools.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : '';
 const notepadMenu = '<div class="menu-row" aria-hidden="true"><span>Файл</span><span>Правка</span><span>Формат</span><span>Справка</span></div>';
